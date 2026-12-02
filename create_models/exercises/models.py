@@ -39,3 +39,36 @@ class Author(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class Track(models.Model):
+    """Модель музыкального трека."""
+
+    title = models.CharField('Название трека', max_length=200)
+    artist = models.CharField('Исполнитель', max_length=100)
+    duration = models.PositiveIntegerField('Длительность в секундах')
+
+    class Meta:
+        verbose_name = 'трек'
+        verbose_name_plural = 'Треки'
+
+    def __str__(self):
+        return f'{self.artist} — {self.title}'
+
+
+class Playlist(models.Model):
+    """Модель плейлиста (сборника)."""
+
+    name = models.CharField('Название плейлиста', max_length=100)
+    tracks = models.ManyToManyField(
+        Track,
+        related_name='playlists',
+        verbose_name='Треки'
+    )
+
+    class Meta:
+        verbose_name = 'плейлист'
+        verbose_name_plural = 'Плейлисты'
+
+    def __str__(self):
+        return self.name
