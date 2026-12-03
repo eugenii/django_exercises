@@ -16,7 +16,10 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from exercises.views import track_list, track_detail
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/tracks/', track_list),
+    path('api/tracks/<int:pk>/', track_detail),  # <-- Новый детальный маршрут
 ]
