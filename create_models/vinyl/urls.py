@@ -1,11 +1,12 @@
 from django.contrib import admin
 from django.urls import path
 
-from .views import album_list, album_detail, label_list
+from . import views
 
+app_name = 'vinyl'
 
 urlpatterns = [
-    path('albums/', album_list),
-    path('labels/', label_list),
-    path('albums/<int:pk>/', album_detail)
+    path('albums/', views.album_list, name='album-list'),
+    path('albums/<int:pk>/', views.album_detail, name='album-detail'),
+    path('labels/', views.label_list, name='label-list'),
 ]
