@@ -25,4 +25,5 @@ urlpatterns = [
     path('api/tracks/', track_list),
     path('api/tracks/<int:pk>/', track_detail),  # <-- Новый детальный маршрут
     path('api/', include('vinyl.urls')),
+    path('api/v1/problem-book/', include('problem_book.urls')),
 ]

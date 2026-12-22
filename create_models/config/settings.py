@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'exercises',
     'vinyl',
+    'problem_book',
 ]
 
 MIDDLEWARE = [
