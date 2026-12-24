@@ -1,0 +1,31 @@
+### 1. Получить список всех опубликованных задач (GET)
+GET http://127.0.0.1:8000/api/v1/problem-book/tasks/
+
+### 2. Создать новую задачу (POST)
+# Важно: после заголовка Content-Type должна быть ровно одна пустая строка!
+POST http://127.0.0.1:8000/api/v1/problem-book/tasks/
+Content-Type: application/json
+
+{
+    "title": "Задача 11_1",
+    "text": "Чему равна энергия фотона с частотой 5*10^14 Гц?",
+    "task_type": "problem",
+    "grade": 3,
+    "section": 3,
+    "is_published": true,
+    "is_verified": true
+}
+
+### 3. Получить одну задачу по ID (GET)
+GET http://127.0.0
+
+### 4. Частично обновить задачу (PATCH)
+PATCH http://127.0.0
+Content-Type: application/json
+
+{
+    "completed_count": 25
+}
+
+### 5. Удалить задачу (DELETE)
+DELETE http://127.0.0
