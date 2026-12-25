@@ -17,10 +17,10 @@ Content-Type: application/json
 }
 
 ### 3. Получить одну задачу по ID (GET)
-GET http://127.0.0
+GET http://127.0.0.1:8000/api/v1/problem-book/tasks/1/
 
 ### 4. Частично обновить задачу (PATCH)
-PATCH http://127.0.0
+PATCH http://127.0.0.1:8000/api/v1/problem-book/tasks/1/
 Content-Type: application/json
 
 {
@@ -28,4 +28,18 @@ Content-Type: application/json
 }
 
 ### 5. Удалить задачу (DELETE)
-DELETE http://127.0.0
+DELETE http://127.0.0.1:8000/api/v1/problem-book/tasks/15/
+
+### 6. Проверка приложения vinyl    
+GET http://127.0.0.1:8000/api/albums/
+
+###
+title = models.CharField('Название альбома', max_length=200)
+    artist = models.CharField('Исполнитель', max_length=150)
+    release_year = models.PositiveIntegerField('Год выпуска')
+    label = models.ForeignKey(
+        Label,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        relat

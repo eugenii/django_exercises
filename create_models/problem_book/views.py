@@ -30,7 +30,7 @@ class TasksDetailAPIView(APIView):
         serializer = TaskSerializer(task)
         return Response(serializer.data, status=status.HTTP_200_OK)
 
-    def patch(self, request,pk):
+    def patch(self, request, pk):
         task = get_object_or_404(Task, pk=pk)
         serializer = TaskSerializer(
             task,

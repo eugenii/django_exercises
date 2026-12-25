@@ -18,7 +18,7 @@ from django.contrib import admin
 from django.urls import include, path
 
 from exercises.views import track_list, track_detail
-from vinyl.views import album_detail, album_list, label_list
+from vinyl.views import  label_list    # album_detail, album_list
 
 urlpatterns = [
     path('admin/', admin.site.urls),
